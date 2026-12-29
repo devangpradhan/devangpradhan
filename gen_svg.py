@@ -30,6 +30,7 @@ ART = r'''
  ██████╔╝██║     
  ╚═════╝ ╚═╝     
 '''.strip('\n').split('\n')
+MARQUEE = 'TODO: Python ✦ JavaScript ✦ React ✦ your tagline here ✦ '  # scrolling strip at the bottom
 THEMES = {
     'dark_mode.svg': dict(key='#ffa657', value='#a5d6ff', add='#3fb950', dele='#f85149', cc='#616e7f', bg='#161b22', fg='#c9d1d9'),
     'light_mode.svg': dict(key='#953800', value='#0a3069', add='#1a7f37', dele='#cf222e', cc='#c2cfde', bg='#f6f8fa', fg='#24292f'),
@@ -61,8 +62,16 @@ def build(t):
     y += 20; lines.append(header(y, '- GitHub Stats')); y += 20
     lines.append(STATS.format(y0=y, y1=y + 20, y2=y + 40)); y += 40
     h = max(530, y + 20)
+    my = h + 26; h += 40  # marquee strip below the card body
+    text = MARQUEE
+    while len(text) * 10 < 985: text += MARQUEE  # one copy must be wider than the card
+    n = len(text) * 10  # textLength pins each copy to exactly n px, so shifting by n loops seamlessly
+    copies = ''.join(f'<text x="{x}" y="{my}" textLength="{n}" lengthAdjust="spacing" class="value">{e(text)}</text>' for x in (0, n))
     art_top = (h - 40 * len(ART)) // 2 + 30
     art = '\n'.join(f'<tspan x="15" y="{art_top + 40 * i}">{e(l)}</tspan>' for i, l in enumerate(ART))
+    lines = [l for chunk in lines for l in chunk.split('\n')]  # STATS holds 3 lines
+    # each line is its own <text>: opacity animations don't apply to a bare <tspan>
+    rows = '\n'.join(f'<text class="row" style="animation-delay:{0.3 + 0.08 * i:.2f}s">{l}</text>' for i, l in enumerate(lines))
     return f'''<?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,monospace" width="985px" height="{h}px" font-size="16px">
 <style>
@@ -79,14 +88,23 @@ size-adjust: 109%;
 .delColor {{fill: {t['dele']};}}
 .cc {{fill: {t['cc']};}}
 text, tspan {{white-space: pre;}}
+text {{fill: {t['fg']};}}
+.row {{animation: show .4s ease-out both;}}
+.ascii {{animation: glow 6s ease-in-out infinite;}}
+@keyframes show {{from {{opacity: 0; transform: translateX(-8px);}} to {{opacity: 1; transform: none;}}}}
+@keyframes glow {{0%, 100% {{fill: {t['fg']};}} 33% {{fill: {t['key']};}} 66% {{fill: {t['value']};}}}}
+.marquee {{animation: scroll {n / 60:.1f}s linear infinite;}}
+@keyframes scroll {{from {{transform: translateX(0);}} to {{transform: translateX(-{n}px);}}}}
+@media (prefers-reduced-motion: reduce) {{.row, .ascii, .marquee {{animation: none;}}}}
 </style>
 <rect width="985px" height="{h}px" fill="{t['bg']}" rx="15"/>
 <text x="15" y="30" fill="{t['fg']}" class="ascii" font-size="32px">
 {art}
 </text>
-<text x="390" y="30" fill="{t['fg']}">
-{chr(10).join(lines)}
-</text>
+{rows}
+<clipPath id="strip"><rect y="{h - 40}" width="985" height="40" rx="15"/></clipPath>
+<line x1="15" x2="970" y1="{h - 40}" y2="{h - 40}" stroke="{t['cc']}" stroke-dasharray="4 4"/>
+<g clip-path="url(#strip)"><g class="marquee">{copies}</g></g>
 </svg>'''
 
 out = sys.argv[1] if len(sys.argv) > 1 else '.'

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,monospace" width="985px" height="530px" font-size="16px">
+<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,monospace" width="985px" height="570px" font-size="16px">
 <style>
 @font-face {
 src: local('Consolas'), local('Consolas Bold');
@@ -14,37 +14,46 @@ size-adjust: 109%;
 .delColor {fill: #cf222e;}
 .cc {fill: #c2cfde;}
 text, tspan {white-space: pre;}
+text {fill: #24292f;}
+.row {animation: show .4s ease-out both;}
+.ascii {animation: glow 6s ease-in-out infinite;}
+@keyframes show {from {opacity: 0; transform: translateX(-8px);} to {opacity: 1; transform: none;}}
+@keyframes glow {0%, 100% {fill: #24292f;} 33% {fill: #953800;} 66% {fill: #0a3069;}}
+.marquee {animation: scroll 18.7s linear infinite;}
+@keyframes scroll {from {transform: translateX(0);} to {transform: translateX(-1120px);}}
+@media (prefers-reduced-motion: reduce) {.row, .ascii, .marquee {animation: none;}}
 </style>
-<rect width="985px" height="530px" fill="#f6f8fa" rx="15"/>
+<rect width="985px" height="570px" fill="#f6f8fa" rx="15"/>
 <text x="15" y="30" fill="#24292f" class="ascii" font-size="32px">
-<tspan x="15" y="175"> ██████╗ ██████╗ </tspan>
-<tspan x="15" y="215"> ██╔══██╗██╔══██╗</tspan>
-<tspan x="15" y="255"> ██║  ██║██████╔╝</tspan>
-<tspan x="15" y="295"> ██║  ██║██╔═══╝ </tspan>
-<tspan x="15" y="335"> ██████╔╝██║     </tspan>
-<tspan x="15" y="375"> ╚═════╝ ╚═╝     </tspan>
+<tspan x="15" y="195"> ██████╗ ██████╗ </tspan>
+<tspan x="15" y="235"> ██╔══██╗██╔══██╗</tspan>
+<tspan x="15" y="275"> ██║  ██║██████╔╝</tspan>
+<tspan x="15" y="315"> ██║  ██║██╔═══╝ </tspan>
+<tspan x="15" y="355"> ██████╔╝██║     </tspan>
+<tspan x="15" y="395"> ╚═════╝ ╚═╝     </tspan>
 </text>
-<text x="390" y="30" fill="#24292f">
-<tspan x="390" y="30">devang@pradhan</tspan> -——————————————————————————————————————————-—-
-<tspan x="390" y="50" class="cc">. </tspan><tspan class="key">OS</tspan>:<tspan class="cc"> ............................ </tspan><tspan class="value">TODO: Windows 11, Android</tspan>
-<tspan x="390" y="70" class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan class="cc" id="age_data_dots"> ... </tspan><tspan class="value" id="age_data">0 years</tspan>
-<tspan x="390" y="90" class="cc">. </tspan><tspan class="key">Host</tspan>:<tspan class="cc"> ......................... </tspan><tspan class="value">TODO: company / university</tspan>
-<tspan x="390" y="110" class="cc">. </tspan><tspan class="key">Kernel</tspan>:<tspan class="cc"> .................................. </tspan><tspan class="value">TODO: job title</tspan>
-<tspan x="390" y="130" class="cc">. </tspan><tspan class="key">IDE</tspan>:<tspan class="cc"> ................................... </tspan><tspan class="value">TODO: VSCode, ...</tspan>
-<tspan x="390" y="150" class="cc">. </tspan>
-<tspan x="390" y="170" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Programming</tspan>:<tspan class="cc"> .......... </tspan><tspan class="value">TODO: Python, JavaScript</tspan>
-<tspan x="390" y="190" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Computer</tspan>:<tspan class="cc"> ................ </tspan><tspan class="value">TODO: HTML, CSS, JSON</tspan>
-<tspan x="390" y="210" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Real</tspan>:<tspan class="cc"> ..................... </tspan><tspan class="value">TODO: English, Hindi</tspan>
-<tspan x="390" y="230" class="cc">. </tspan>
-<tspan x="390" y="250" class="cc">. </tspan><tspan class="key">Hobbies</tspan>.<tspan class="key">Software</tspan>:<tspan class="cc"> ............................ </tspan><tspan class="value">TODO: hobby</tspan>
-<tspan x="390" y="270" class="cc">. </tspan><tspan class="key">Hobbies</tspan>.<tspan class="key">Hardware</tspan>:<tspan class="cc"> ............................ </tspan><tspan class="value">TODO: hobby</tspan>
-<tspan x="390" y="310">- Contact</tspan> -———————————————————————————————————————————————-—-
-<tspan x="390" y="330" class="cc">. </tspan><tspan class="key">Email</tspan>.<tspan class="key">Personal</tspan>:<tspan class="cc"> .................... </tspan><tspan class="value">TODO: you@example.com</tspan>
-<tspan x="390" y="350" class="cc">. </tspan><tspan class="key">LinkedIn</tspan>:<tspan class="cc"> ................................... </tspan><tspan class="value">TODO: handle</tspan>
-<tspan x="390" y="370" class="cc">. </tspan><tspan class="key">GitHub</tspan>:<tspan class="cc"> .................................... </tspan><tspan class="value">devangpradhan</tspan>
-<tspan x="390" y="410">- GitHub Stats</tspan> -——————————————————————————————————————————-—-
-<tspan x="390" y="430" class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan class="cc" id="repo_data_dots"> .... </tspan><tspan class="value" id="repo_data">0</tspan> {<tspan class="key">Contributed</tspan>: <tspan class="value" id="contrib_data">0</tspan>} | <tspan class="key">Stars</tspan>:<tspan class="cc" id="star_data_dots"> ........... </tspan><tspan class="value" id="star_data">0</tspan>
-<tspan x="390" y="450" class="cc">. </tspan><tspan class="key">Commits</tspan>:<tspan class="cc" id="commit_data_dots"> ................. </tspan><tspan class="value" id="commit_data">0</tspan> | <tspan class="key">Followers</tspan>:<tspan class="cc" id="follower_data_dots"> ....... </tspan><tspan class="value" id="follower_data">0</tspan>
-<tspan x="390" y="470" class="cc">. </tspan><tspan class="key">Lines of Code on GitHub</tspan>:<tspan class="cc" id="loc_data_dots">. </tspan><tspan class="value" id="loc_data">0</tspan> ( <tspan class="addColor" id="loc_add">0</tspan><tspan class="addColor">++</tspan>, <tspan id="loc_del_dots"> </tspan><tspan class="delColor" id="loc_del">0</tspan><tspan class="delColor">--</tspan> )
-</text>
+<text class="row" style="animation-delay:0.30s"><tspan x="390" y="30">devang@pradhan</tspan> -——————————————————————————————————————————-—-</text>
+<text class="row" style="animation-delay:0.38s"><tspan x="390" y="50" class="cc">. </tspan><tspan class="key">OS</tspan>:<tspan class="cc"> ............................ </tspan><tspan class="value">TODO: Windows 11, Android</tspan></text>
+<text class="row" style="animation-delay:0.46s"><tspan x="390" y="70" class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan class="cc" id="age_data_dots"> ... </tspan><tspan class="value" id="age_data">0 years</tspan></text>
+<text class="row" style="animation-delay:0.54s"><tspan x="390" y="90" class="cc">. </tspan><tspan class="key">Host</tspan>:<tspan class="cc"> ......................... </tspan><tspan class="value">TODO: company / university</tspan></text>
+<text class="row" style="animation-delay:0.62s"><tspan x="390" y="110" class="cc">. </tspan><tspan class="key">Kernel</tspan>:<tspan class="cc"> .................................. </tspan><tspan class="value">TODO: job title</tspan></text>
+<text class="row" style="animation-delay:0.70s"><tspan x="390" y="130" class="cc">. </tspan><tspan class="key">IDE</tspan>:<tspan class="cc"> ................................... </tspan><tspan class="value">TODO: VSCode, ...</tspan></text>
+<text class="row" style="animation-delay:0.78s"><tspan x="390" y="150" class="cc">. </tspan></text>
+<text class="row" style="animation-delay:0.86s"><tspan x="390" y="170" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Programming</tspan>:<tspan class="cc"> .......... </tspan><tspan class="value">TODO: Python, JavaScript</tspan></text>
+<text class="row" style="animation-delay:0.94s"><tspan x="390" y="190" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Computer</tspan>:<tspan class="cc"> ................ </tspan><tspan class="value">TODO: HTML, CSS, JSON</tspan></text>
+<text class="row" style="animation-delay:1.02s"><tspan x="390" y="210" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Real</tspan>:<tspan class="cc"> ..................... </tspan><tspan class="value">TODO: English, Hindi</tspan></text>
+<text class="row" style="animation-delay:1.10s"><tspan x="390" y="230" class="cc">. </tspan></text>
+<text class="row" style="animation-delay:1.18s"><tspan x="390" y="250" class="cc">. </tspan><tspan class="key">Hobbies</tspan>.<tspan class="key">Software</tspan>:<tspan class="cc"> ............................ </tspan><tspan class="value">TODO: hobby</tspan></text>
+<text class="row" style="animation-delay:1.26s"><tspan x="390" y="270" class="cc">. </tspan><tspan class="key">Hobbies</tspan>.<tspan class="key">Hardware</tspan>:<tspan class="cc"> ............................ </tspan><tspan class="value">TODO: hobby</tspan></text>
+<text class="row" style="animation-delay:1.34s"><tspan x="390" y="310">- Contact</tspan> -———————————————————————————————————————————————-—-</text>
+<text class="row" style="animation-delay:1.42s"><tspan x="390" y="330" class="cc">. </tspan><tspan class="key">Email</tspan>.<tspan class="key">Personal</tspan>:<tspan class="cc"> .................... </tspan><tspan class="value">TODO: you@example.com</tspan></text>
+<text class="row" style="animation-delay:1.50s"><tspan x="390" y="350" class="cc">. </tspan><tspan class="key">LinkedIn</tspan>:<tspan class="cc"> ................................... </tspan><tspan class="value">TODO: handle</tspan></text>
+<text class="row" style="animation-delay:1.58s"><tspan x="390" y="370" class="cc">. </tspan><tspan class="key">GitHub</tspan>:<tspan class="cc"> .................................... </tspan><tspan class="value">devangpradhan</tspan></text>
+<text class="row" style="animation-delay:1.66s"><tspan x="390" y="410">- GitHub Stats</tspan> -——————————————————————————————————————————-—-</text>
+<text class="row" style="animation-delay:1.74s"><tspan x="390" y="430" class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan class="cc" id="repo_data_dots"> .... </tspan><tspan class="value" id="repo_data">0</tspan> {<tspan class="key">Contributed</tspan>: <tspan class="value" id="contrib_data">0</tspan>} | <tspan class="key">Stars</tspan>:<tspan class="cc" id="star_data_dots"> ........... </tspan><tspan class="value" id="star_data">0</tspan></text>
+<text class="row" style="animation-delay:1.82s"><tspan x="390" y="450" class="cc">. </tspan><tspan class="key">Commits</tspan>:<tspan class="cc" id="commit_data_dots"> ................. </tspan><tspan class="value" id="commit_data">0</tspan> | <tspan class="key">Followers</tspan>:<tspan class="cc" id="follower_data_dots"> ....... </tspan><tspan class="value" id="follower_data">0</tspan></text>
+<text class="row" style="animation-delay:1.90s"><tspan x="390" y="470" class="cc">. </tspan><tspan class="key">Lines of Code on GitHub</tspan>:<tspan class="cc" id="loc_data_dots">. </tspan><tspan class="value" id="loc_data">0</tspan> ( <tspan class="addColor" id="loc_add">0</tspan><tspan class="addColor">++</tspan>, <tspan id="loc_del_dots"> </tspan><tspan class="delColor" id="loc_del">0</tspan><tspan class="delColor">--</tspan> )</text>
+<clipPath id="strip"><rect y="530" width="985" height="40" rx="15"/></clipPath>
+<line x1="15" x2="970" y1="530" y2="530" stroke="#c2cfde" stroke-dasharray="4 4"/>
+<g clip-path="url(#strip)"><g class="marquee"><text x="0" y="556" textLength="1120" lengthAdjust="spacing" class="value">TODO: Python ✦ JavaScript ✦ React ✦ your tagline here ✦ TODO: Python ✦ JavaScript ✦ React ✦ your tagline here ✦ </text><text x="1120" y="556" textLength="1120" lengthAdjust="spacing" class="value">TODO: Python ✦ JavaScript ✦ React ✦ your tagline here ✦ TODO: Python ✦ JavaScript ✦ React ✦ your tagline here ✦ </text></g></g>
 </svg>
