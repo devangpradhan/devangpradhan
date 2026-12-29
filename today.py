@@ -12,6 +12,7 @@ import hashlib
 # Issues and pull requests permissions not needed at the moment, but may be used in the future
 HEADERS = {'authorization': 'token '+ os.environ['ACCESS_TOKEN']}
 USER_NAME = os.environ['USER_NAME'] # set by the workflow to the repo owner
+ROW_W = 113  # chars per SVG row; must match W in gen_svg.py
 QUERY_COUNT = {'user_getter': 0, 'follower_getter': 0, 'graph_repos_stars': 0, 'recursive_loc': 0, 'graph_commits': 0, 'loc_query': 0}
 
 
@@ -40,11 +41,22 @@ def format_plural(unit):
     return 's' if unit != 1 else ''
 
 
+def graphql_post(query, variables, tries=4):
+    """
+    POSTs a GraphQL query, retrying GitHub's transient 502/503/504 (heavy commit-history pages time out on their side).
+    """
+    for attempt in range(tries):
+        request = requests.post('https://api.github.com/graphql', json={'query': query, 'variables':variables}, headers=HEADERS)
+        if request.status_code not in (502, 503, 504) or attempt == tries - 1:
+            return request
+        time.sleep(2 ** (attempt + 1))
+
+
 def simple_request(func_name, query, variables):
     """
     Returns a request, or raises an Exception if the response does not succeed.
     """
-    request = requests.post('https://api.github.com/graphql', json={'query': query, 'variables':variables}, headers=HEADERS)
+    request = graphql_post(query, variables)
     if request.status_code == 200:
         return request
     raise Exception(func_name, ' has failed with a', request.status_code, request.text, QUERY_COUNT)
@@ -117,7 +129,7 @@ def recursive_loc(owner, repo_name, data, cache_comment, addition_total=0, delet
             defaultBranchRef {
                 target {
                     ... on Commit {
-                        history(first: 100, after: $cursor) {
+                        history(first: 50, after: $cursor) {
                             totalCount
                             edges {
                                 node {
@@ -144,7 +156,7 @@ def recursive_loc(owner, repo_name, data, cache_comment, addition_total=0, delet
         }
     }'''
     variables = {'repo_name': repo_name, 'owner': owner, 'cursor': cursor}
-    request = requests.post('https://api.github.com/graphql', json={'query': query, 'variables':variables}, headers=HEADERS) # I cannot use simple_request(), because I want to save the file before raising Exception
+    request = graphql_post(query, variables) # I cannot use simple_request(), because I want to save the file before raising Exception
     if request.status_code == 200:
         if request.json()['data']['repository']['defaultBranchRef'] != None: # Only count commits if repo isn't empty
             return loc_counter_one_repo(owner, repo_name, data, cache_comment, request.json()['data']['repository']['defaultBranchRef']['target']['history'], addition_total, deletion_total, my_commits)
@@ -322,15 +334,13 @@ def svg_overwrite(filename, age_data, commit_data, star_data, repo_data, contrib
     """
     tree = etree.parse(filename)
     root = tree.getroot()
-    justify_format(root, 'age_data', age_data, 49)
-    justify_format(root, 'commit_data', commit_data, 22)
-    justify_format(root, 'star_data', star_data, 14)
-    justify_format(root, 'repo_data', repo_data, 6)
-    justify_format(root, 'contrib_data', contrib_data)
-    justify_format(root, 'follower_data', follower_data, 10)
-    justify_format(root, 'loc_data', loc_data[2], 9)
-    justify_format(root, 'loc_add', loc_data[0])
-    justify_format(root, 'loc_del', loc_data[1], 7)
+    for element_id, value, label, suffix in [
+            ('age_data', age_data, 'Uptime', ''), ('commit_data', commit_data, 'Commits', ''),
+            ('star_data', star_data, 'Stars', ''), ('repo_data', repo_data, 'Repos', ''),
+            ('contrib_data', contrib_data, 'Contributed', ''), ('follower_data', follower_data, 'Followers', ''),
+            ('loc_data', loc_data[2], 'Lines of Code', ''), ('loc_add', loc_data[0], 'Added', '++'),
+            ('loc_del', loc_data[1], 'Deleted', '--')]:
+        justify_format(root, element_id, value, ROW_W - len(f'. {label}:') - len(suffix) - 2)
     tree.write(filename, encoding='utf-8', xml_declaration=True)
 
 
@@ -343,11 +353,7 @@ def justify_format(root, element_id, new_text, length=0):
     new_text = str(new_text)
     find_and_replace(root, element_id, new_text)
     just_len = max(0, length - len(new_text))
-    if just_len <= 2:
-        dot_map = {0: '', 1: ' ', 2: '. '}
-        dot_string = dot_map[just_len]
-    else:
-        dot_string = ' ' + ('.' * just_len) + ' '
+    dot_string = ' ' + ('.' * just_len) + ' '  # always just_len + 2 wide, so short gaps don't shrink the row
     find_and_replace(root, f"{element_id}_dots", dot_string)
 
 
