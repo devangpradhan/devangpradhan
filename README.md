@@ -9,5 +9,5 @@
   <a href="https://github.com/devangpradhan?tab=repositories">Repositories</a> ·
   <a href="https://github.com/devangpradhan?tab=stars">Stars</a> ·
   <a href="mailto:devangpradhan@zohomail.in">Email</a>
-  <!-- TODO: add LinkedIn, e.g. · <a href="https://www.linkedin.com/in/YOUR-HANDLE">LinkedIn</a> -->
+  · <a href="https://in.linkedin.com/in/devangpradhan">LinkedIn</a>
 </p>

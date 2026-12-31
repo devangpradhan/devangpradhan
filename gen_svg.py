@@ -28,7 +28,7 @@ ROWS = [  # ('header', title) | (key path, value) | ('stat', label, id, css clas
     (['Hobbies', 'Hardware'], 'TODO: hobby'),
     ('header', '- Contact'),
     (['Email', 'Personal'], 'devangpradhan@zohomail.in'),
-    (['LinkedIn'], 'TODO: handle'),
+    (['LinkedIn'], 'in/devangpradhan'),
     (['GitHub'], 'devangpradhan'),
     ('header', '- GitHub Stats'),
     ('stat', 'Repos', 'repo_data', 'value', ''),
