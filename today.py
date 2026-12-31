@@ -324,7 +324,8 @@ def stars_counter(data):
     Count total stars in repositories owned by me
     """
     total_stars = 0
-    for node in data: total_stars += node['node']['stargazers']['totalCount']
+    for node in data:
+        if node['node']: total_stars += node['node']['stargazers']['totalCount']  # GitHub returns null for repos it can't resolve
     return total_stars
 
 
